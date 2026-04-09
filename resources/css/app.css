@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* SIGANTARA Color Palette */
+    --color-gold-50: #FFFBEB;
+    --color-gold-100: #FEF3C7;
+    --color-gold-200: #FDE68A;
+    --color-gold-300: #FCD34D;
+    --color-gold-400: #FBBF24;
+    --color-gold-500: #F59E0B;
+    --color-gold-600: #D97706;
+    --color-gold-700: #B45309;
+    --color-gold-800: #92400E;
+    --color-gold-900: #78350F;
+
+    --color-navy-50: #F0F4FF;
+    --color-navy-100: #E0E7FF;
+    --color-navy-200: #C7D2FE;
+    --color-navy-300: #A5B4FC;
+    --color-navy-400: #818CF8;
+    --color-navy-500: #475569;
+    --color-navy-600: #334155;
+    --color-navy-700: #1E293B;
+    --color-navy-800: #0F172A;
+    --color-navy-900: #020617;
+}
+
+/* === Custom Animations === */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+}
+
+@keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* === Utility Classes === */
+@utility animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@utility animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+@utility animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+@utility animate-slide-down {
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+@utility animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@utility animate-pulse-gold {
+    animation: pulse-gold 2s infinite;
+}
+
+@utility animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-x 4s ease infinite;
+}
+
+/* === Glass Morphism === */
+@utility glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@utility glass-light {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@utility glass-gold {
+    background: rgba(245, 158, 11, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* === Scrollbar Styling === */
+@layer base {
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+}
